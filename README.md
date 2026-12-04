@@ -164,6 +164,20 @@ the stored size is confirmed. Downloads from object storage use a private link t
 five minutes. If the bucket is unreachable, files simply wait locally and the Overview page shows
 them as waiting or failing.
 
+### Moving files back out of a bucket
+
+To run without object storage (for example on a private server), bring every file into the
+built-in folder:
+
+    php bin/bring-files-home.php --dry-run        # report only
+    php bin/bring-files-home.php                  # move; bucket copies are kept
+    php bin/bring-files-home.php --delete-remote  # move and delete the bucket copies
+
+It switches new uploads to the built-in folder first, decrypts encrypted objects on the way down
+and checks each file's size before recording the move. Files in the built-in folder are not
+encrypted by the site, so Admin > Protection and the public Security page stop listing file
+encryption; use an encrypted disk if that matters.
+
 ## Stripe
 
 1. Put your secret key in `config.php` (use a test key first).
